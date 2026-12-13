@@ -1,0 +1,51 @@
+[package]
+name = "rustshot"
+version = "1.0.0"
+edition = "2021"
+description = "Fast, lightweight, local Lightshot replacement for Windows written in Rust"
+
+[[bin]]
+name = "rustshot"
+path = "src/main.rs"
+
+[dependencies]
+ab_glyph = "0.2"
+png = "0.18"
+rqrr = { version = "0.11", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+qrcode = { version = "0.15", default-features = false, features = ["std"] }
+
+[build-dependencies]
+png = "0.18"
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Networking_WinHttp",
+    "Win32_Security",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
